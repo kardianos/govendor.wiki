@@ -3,6 +3,11 @@
 
 This document provides as much as possible an extensively lists of quick reference to using govendor to manage vendoring within the package and helps you to remove all the fluffs while using the full power of govendor.
 
+----------
+
+### Important Detail
+Govendor when adding using the `add` command adds dependency files from your $GOPATH/src dicrectory and only
+uses git as necessary when the `update` command are used.
 
 ----------
 
@@ -174,39 +179,31 @@ govendor remove -tree github.com/ardanlabs/kit
 ```
 
 ### Add/Update/Remove package into vendored packages but use shortest version if conflict arises
-
 ```bash
 govendor add -short github.com/ardanlabs/kit
 ```
 ```bash
 govendor update -short github.com/ardanlabs/kit
 ```
-
 ```bash
 govendor remove -short github.com/ardanlabs/kit
 ```
 
-### Add/Update/Remove package into vendored packages using the environment $GOPATH,
-but use longest version if conflict arises
-
+### Add/Update/Remove package into vendored packages but use longest version if conflict arises
 ```bash
 govendor add -long github.com/ardanlabs/kit
 ```
-
 ```bash
 govendor update -long github.com/ardanlabs/kit
 ```
-
 ```bash
 govendor remove -long github.com/ardanlabs/kit
 ```
 
 ### Dry run package addition, update or removal process only printing actions that would be taken
-
 ```bash
 govendor add -n github.com/ardanlabs/kit
 ```
-
 ```bash
 govendor update -n github.com/ardanlabs/kit
 ```
