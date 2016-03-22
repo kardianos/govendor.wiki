@@ -105,6 +105,48 @@ govendor init
 govendor add +external
 ```
 
+### `BETA` Fetching specific packages or revisions
+ The `fetch` commands provides added flexibility to add or update packages using remote repositories. It allows adding/updating for specific revision of these packages if desired
+- Fetch package and its subpackages to the lastest upstream
+```bash
+govendor fetch -tree github.com/ardanlabs/kit
+```
+
+- Update a package to the lastest upstream
+```bash
+govendor fetch github.com/ardanlabs/kit
+```
+
+- Update a package over insecure connection
+```bash
+govendor fetch -insecure github.com/ardanlabs/kit
+```
+
+- Fetching a package at a specific version
+```bash
+govendor fetch github.com/ardanlabs/kit@v1
+```
+
+- Fetching a package at a specific revision
+
+```bash
+govendor fetch github.com/ardanlabs/kit@a4bbce9fcae005b22ae5443f6af064d80a6f5a55
+```
+
+### `BETA` Syncing packages with respect to vendor.json 
+ The `sync` provides a clean and clear means of synchronizing all packages added already in the vendor.json file, it 
+pulls from each vendored package remote hosts.
+
+- Sync a package with updates from upstream
+```bash
+govendor sync github.com/ardanlabs/kit
+```
+
+- Sync a package with upstreaming over insecure connection
+```bash
+govendor sync -insecure github.com/ardanlabs/kit
+```
+
 ### Update all dependencies
 
 ```bash
