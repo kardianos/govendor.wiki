@@ -6,13 +6,13 @@ This document provides as much as possible an extensively lists of quick referen
 ----------
 
 ### Important Detail
-Govendor when adding using the `add` command adds dependency files from your $GOPATH/src dicrectory and only
-uses git as necessary when the `update` command are used.
+When adding packages using the `add` or `update` commands adds dependency files from your $GOPATH/src
+directory. `govendor` fetches code from remotes using GIT, Mercurial, Bazaar, or SVN as necessary when the `fetch` command is used.
 
 ----------
 
 ### Go 1.5 Vendor Flag
-Using govendor with go1.5 runtime requires setting the vendor experiement flag to be 
+Using govendor with go1.5 runtime requires setting the vendor experiment flag to be 
 enabled to have govendor function as appropriately with respective to your underline command line shell or environment.
 
 ```bash
@@ -212,15 +212,21 @@ govendor update github.com/ardanlabs/kit
 
 ```bash
 govendor add -tree github.com/ardanlabs/kit
+# same as
+govendor add github.com/ardanlabs/kit/^
 ```
 ```bash
-govendor update -tree github.com/ardanlabs/kit
+# The "tree" specifier already exists and doesn't need to be specified again.
+govendor update github.com/ardanlabs/kit
 ```
 ```bash
-govendor remove -tree github.com/ardanlabs/kit
+# The "tree" specifier already exists and doesn't need to be specified again.
+govendor remove github.com/ardanlabs/kit
 ```
 
+
 ### Add/Update/Remove package into vendored packages but use shortest version if conflict arises
+** Conflict handling is slated to change in future releases **
 ```bash
 govendor add -short github.com/ardanlabs/kit
 ```
@@ -232,6 +238,7 @@ govendor remove -short github.com/ardanlabs/kit
 ```
 
 ### Add/Update/Remove package into vendored packages but use longest version if conflict arises
+** Conflict handling is slated to change in future releases **
 ```bash
 govendor add -long github.com/ardanlabs/kit
 ```
@@ -269,6 +276,8 @@ govendor migrate godep
 
 ```bash
 govendor migrate auto
+# same as
+govendor migrate
 ```
 
 ###  Run go command in package and subpackage
@@ -283,7 +292,7 @@ govendor [command] +status +import-path-filter
 - Format all  packages,  subpackages and vendored packages with `fmt`
 
 ```bash
-govendor fmt all
+govendor fmt +all
 ```
 - Fmt format only local non-vendored packages
 ```bash
